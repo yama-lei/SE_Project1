@@ -12,3 +12,10 @@ pack target="all":
       all) bash scripts/package-task1.sh && bash scripts/package-task2.sh ;; \
       *) echo "未知目标：{{target}}，可用：task1 task2 all" >&2; exit 1 ;; \
     esac
+
+
+mcp: 
+  npx -y @penpot/mcp@latest
+
+web:
+  cd app && npm run web
