@@ -6,3 +6,5 @@
 
 # Dev notes
 - Run  `npx -y @penpot/mcp@latest` to start server  and connect http://localhost:4401/mcp (in .mcp.json) to design ui. See https://github.com/penpot/penpot/blob/develop/mcp/README.md
+
+- Maintain justfile for CI/CD and other workflows.

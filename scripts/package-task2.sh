@@ -7,7 +7,7 @@ STUDENT_NAME="雷业成"
 TASK_NAME="实验2"
 FOLDER_NAME="${TASK_NAME}_${STUDENT_ID}_${STUDENT_NAME}"
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 DIST_DIR="$ROOT_DIR/dist"
