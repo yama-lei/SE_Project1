@@ -4,13 +4,11 @@ set shell := ["bash", "-cu"]
 default:
     @just --list
 
-# 打包实验一：校验标签与基线，输出 report/task1/request.pdf 和 dist/*.zip
-task1:
-    bash scripts/package-task1.sh
-
-# 打包实验二：编译报告并输出 dist/*.zip
-task2:
-    bash scripts/package-task2.sh
-
-# 依次打包实验一和实验二
-all: task1 task2
+# 打包作业：just pack task1|task2|all
+pack target="all":
+    case "{{target}}" in \
+      task1) bash scripts/package-task1.sh ;; \
+      task2) bash scripts/package-task2.sh ;; \
+      all) bash scripts/package-task1.sh && bash scripts/package-task2.sh ;; \
+      *) echo "未知目标：{{target}}，可用：task1 task2 all" >&2; exit 1 ;; \
+    esac
