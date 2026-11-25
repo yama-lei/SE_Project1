@@ -30,10 +30,10 @@ typst compile --root . report/task1/main.typ report/task1/request.pdf
 预览默认使用模板中的信息，不读取 `.env`，也不自动填写最终基线。填写 `report/task1/main.typ` 的报告正文后，正式打包运行：
 
 ```bash
-bash submit.sh
+just pack task1
 ```
 
-脚本将环境配置通过 Typst 的 `--input` 传入报告，不改写模板中的个人信息。输出为 `report/task1/request.pdf` 和 `dist/实验1_学号_姓名.zip`。
+等价于 `bash scripts/package-task1.sh`。脚本将环境配置通过 Typst 的 `--input` 传入报告，不改写模板中的个人信息。输出为 `report/task1/request.pdf` 和 `dist/实验1_学号_姓名.zip`。
 
 打包需要 `git`、`typst`、`zip`、`cmp`，并要求已有不同提交上的 `lab1-ai-draft` 与 `lab1-final` 标签，且工作区 `requirements.md`、`chat.txt` 与最终标签逐字节一致。脚本不创建、移动或推送标签。
 

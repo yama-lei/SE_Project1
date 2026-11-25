@@ -14,4 +14,4 @@
 typst compile --root . report/task1/main.typ report/task1/request.pdf
 ```
 
-`bash submit.sh` 目前仅打包实验一，配置、输出及测试说明见 [task1 报告说明](task1/README.md)。
+`just pack task1` 目前仅打包实验一（底层为 `bash scripts/package-task1.sh`），配置、输出及测试说明见 [task1 报告说明](task1/README.md)。实验二用 `just pack task2`。

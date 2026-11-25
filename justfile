@@ -19,3 +19,23 @@ mcp:
 
 web:
   cd app && npm run web
+
+# 后端：同步依赖
+server-sync:
+  cd server && uv sync --group dev
+
+# 后端：开发服务（http://127.0.0.1:8000/docs）
+server-dev:
+  cd server && uv run uvicorn main:app --reload
+
+# 后端：单元与接口测试（临时库，不碰 ledger.db）
+server-test:
+  cd server && uv run pytest -q
+
+# 后端：静态检查
+server-lint:
+  cd server && uv run pylint app --disable=C0116
+
+# 月末储钱目标提醒，可带日期：just server-month-end --date 2026-10-31
+server-month-end *args:
+  cd server && uv run python -m app.jobs month-end {{args}}
