@@ -29,10 +29,7 @@ def _now() -> datetime.datetime:
 
 
 class User(Base):
-    """用户。REQ-030：用户名唯一，不存明文密码。"""
-
     __tablename__ = "users"
-
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     username: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(256), nullable=False)
@@ -135,6 +132,8 @@ class Budget(Base):
     book_id: Mapped[int] = mapped_column(ForeignKey("books.id"), nullable=False)
     month: Mapped[str] = mapped_column(String(7), nullable=False)  # YYYY-MM
     amount_cents: Mapped[int] = mapped_column(Integer, nullable=False)
+    alerted_80: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    alerted_100: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     __table_args__ = (UniqueConstraint("book_id", "month", name="uq_budget_book_month"),)
 
@@ -201,6 +200,7 @@ class SavingGoal(Base):
     month: Mapped[str] = mapped_column(String(7), nullable=False)
     allowance_cents: Mapped[int] = mapped_column(Integer, nullable=False)
     endured_cents: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    reminded: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     __table_args__ = (
         UniqueConstraint("user_id", "book_id", "month", name="uq_goal_user_book_month"),
@@ -218,3 +218,34 @@ class IdempotencyKey(Base):
     created_at: Mapped[datetime.datetime] = mapped_column(
         DateTime, default=_now, nullable=False
     )
+
+
+class ImportBatch(Base):
+    """截图导入批次。一个批次可生成多条草稿，REQ-006/016。"""
+
+    __tablename__ = "import_batches"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    book_id: Mapped[int] = mapped_column(ForeignKey("books.id"), nullable=False)
+    uploader_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime, default=_now, nullable=False
+    )
+
+
+class ImportItem(Base):
+    """识别条目。状态：ready / suspect（疑似重复）/ duplicate / failed / imported。"""
+
+    __tablename__ = "import_items"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    batch_id: Mapped[int] = mapped_column(ForeignKey("import_batches.id"), nullable=False)
+    image_no: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    amount_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    direction: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    occurred_at: Mapped[datetime.datetime | None] = mapped_column(DateTime, nullable=True)
+    category: Mapped[str] = mapped_column(String(64), nullable=False, default="")
+    txn_no: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    error: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    record_id: Mapped[int | None] = mapped_column(ForeignKey("records.id"), nullable=True)
