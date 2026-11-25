@@ -6,7 +6,17 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.db import init_db
-from app.routers import auth, books, extra, query, records, settlements
+from app.routers import (
+    audits,
+    auth,
+    books,
+    goals,
+    imports,
+    notifications,
+    query,
+    records,
+    settlements,
+)
 
 
 @asynccontextmanager
@@ -23,7 +33,10 @@ def create_app() -> FastAPI:
     app.include_router(records.router)
     app.include_router(query.router)
     app.include_router(settlements.router)
-    app.include_router(extra.router)
+    app.include_router(imports.router)
+    app.include_router(goals.router)
+    app.include_router(audits.router)
+    app.include_router(notifications.router)
 
     @app.get("/health", tags=["ops"])
     def health() -> dict:
