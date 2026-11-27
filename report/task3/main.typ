@@ -170,3 +170,6 @@ def change_role(
 
 虽然名字叫做SE_Project1但是实际上我已经把后面所有的作业都放在了这个repo里面，为了保持兼容性，我选择不改名字。
 
+#image("/assets/image-14.png")
+
+如图展示的是我的Github Repo，我的每一次作业都放在了这个repo里面，通过git管理作业
