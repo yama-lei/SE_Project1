@@ -255,14 +255,10 @@ def change_role(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict:
-    """任免管理员 / 转让所有权。仅 owner。REQ-024，幂等见 REQ-017。"""
     if role not in (ROLE_ADMIN, ROLE_MEMBER, ROLE_OWNER):
         raise HTTPException(status_code=422, detail="role 只能是 admin/member/owner")
     if db.get(Book, book_id) is None:
         raise HTTPException(status_code=404, detail="账本不存在")
-
-    # 幂等：同一用户 + 同一 X-Request-ID 直接返回上次结果，不重做。
-    # 相同 key 带不同内容也不覆盖原结果，满足 REQ-017。
     rid = (x_request_id or "").strip()
     idem_key = f"change_role:{user.id}:{rid}" if rid else ""
     if idem_key:
@@ -283,7 +279,6 @@ def change_role(
             )
             db.commit()
         except IntegrityError:
-            # 并发带同一 key 重试：别人先落库，返回已存结果
             db.rollback()
             stored = db.get(IdempotencyKey, idem_key)
             if stored is not None:
