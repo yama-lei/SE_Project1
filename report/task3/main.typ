@@ -14,7 +14,7 @@
 
 
 = 软件介绍
-我们的软件"南雍记账"是一个支持多人共享的记账系统，在其中
+我们的软件"南雍记账"是一个支持多人共享的记账系统，在其中的
 
 
 = 前端实现
@@ -41,7 +41,10 @@
 
 
 在后端实现之后，我再次让Agent完成了前端对后端代码的适配，并且再次通过上述的步骤，完成调试和检查。
-
+通过Expo进行启动，在手机里面直接打印。
+```sh
+npm run androids
+```
 
 
 = 后端实现
@@ -49,7 +52,6 @@
 因为我只会C++和Python，在我打算学习Typstscrpt的时候Agent以及太牛逼了，我以及没有了学习ts的必要（js和ts代码只能看个大概）。 所以实验用的是Python + FastAPI写的。
 
 FastAPI也就是看了半小时不到，一遍写一遍学的。
-
 
 
 
@@ -64,7 +66,7 @@ FastAPI也就是看了半小时不到，一遍写一遍学的。
 然后就是设计数据库表，根据对应实验二 class.puml来实现ORM模型：详细内容见/mnt/data/linux/repos/SE_Project1/server/app/models.py。 
 
 下面主要是详细讲解每一部分的代码是怎么实现的。
-=== 账号和账本成员
+=== 模块一： 账号和账本成员
 对应的代码实现为：server/app/routers/books.py，按照前面需要分析得到的结果，我需要实现的包括：
 - 邀请码过期判断（7天）与“已是成员重复使用不产生第二条关系”。
 - 所有者转让：必须在同一事务内保证“恰好一名 owner”，并发两次转让仍只有一名。
@@ -95,19 +97,39 @@ def change_role(
 
 
 
-=== 记账和记录管理
+=== 其他的模块
+其他的模块包括有结算和统计策划查询、预算等等内容具体的步骤和前面都是一样的，都是根据已经有的UML图和模型来实现类和对应的代码。
 
+具体来说，我都是先规划好大致的架构和设计，之后让Agent来完成对应的代码，以实现相关功能。
 
-// -   根据UML图实现代码
-//     -   你是如何将UML图转换为代码的，最后实现的软件源代码规模是多少
-//     -   你是怎么使用大模型辅助代码实现的
-//         -   你让大模型帮助你做了哪些工作
-//         -   如果大模型生成的内容不符合你的预期，你是怎么做的
-// -   代码的编译与运行结果
+然后最后我来做Code Review和Git管理。
 
-// -   Git远程代码管理展示
+= 开发Workflow
+我在开发的时候，大致的开发流程是：
+"Intent->Spec->Implementation (from JYY SE)
+先和Agent对齐好需求，然后生成一个我可以审阅和检查的SPec文档，最后要求Agent对其实现。
+
+具体来说，SKills使用到了 `grill-me`等，以及其他的一些全局Skills，类似Matt
+== 开发流程和规范
+
+#image("/assets/image-9.png")
+我本地开发使用pytest来做测试，使用pylint来做语法检查；使用just来封装一些开发的commands。
+
+使用Codex或者Pi作为CodingAgent，并且通过提示词来做约束：
+```md   
+# Dev rules
+- Commit only after the user gives permission.
+- Use `{chore,feat,bugs,docs}/slug: content` for commit messages. Add the `ai-` prefix when the commit should be marked as AI-generated. Otherwise, omit it.
+- If you find conflicting content or opportunities for improvement, notify the user and obtain permission before making changes. Examples include improving grammar and clarity in `AGENTS.md` and fixing bugs in code.
+
+```
+
+== 部署和运维
+
+后端我部署在云服务器上，然后APP端目前只支持APk打包。 通过脚本来完成软件的打包和后端的部署。
 
 = AI使用声明
+
 
 本人报告撰写没有使用任何AI工具，古法报告，天地良心，日月可鉴。
 
