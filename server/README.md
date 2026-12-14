@@ -38,12 +38,9 @@ uv run uvicorn main:app --reload
 
 识别服务尚未接入。`app/routers/imports.py` 提供 `set_recognizer(fn)` 注入点；未注入时每张图返回“识别服务未配置”的失败条目。
 
-## 已知问题（待确认后修复，未改动）
+## 已知问题
 
-- `records._transition`（提交/撤回/作废）为先读后写的版本检查，并发时可能两个请求都成功；SQLite 并发下可能报 `database is locked`（REQ-018）。对应用例为 `tests/test_records.py::test_concurrent_void_and_withdraw_only_one_wins`（xfail）。
-- `POST /books/{id}/records` 的 `amount` 为 float，`1.005` 会被存成 `1.00`，不符合 REQ-015。
-- 新增记录的 `occurred_at` 带时区时直接丢弃时区，未换算为北京时间。
-- `books` 转让所有权时的“恰好一名所有者”检查在 `autoflush=False` 下读的是修改前的数据，检查形同虚设；数据库层没有“每账本仅一名 owner”的部分唯一索引。
+实验三自查时记录的 4 个问题（状态转换先读后写、新增记录金额为 float、`occurred_at` 不换算时区、转让后 owner 检查读不到未 flush 的数据）已在实验四中修复，回归用例见 `tests/test_regressions.py`。
 
 ## 自查
 

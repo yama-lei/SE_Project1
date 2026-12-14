@@ -27,7 +27,9 @@ async def lifespan(_: FastAPI):
 
 def create_app() -> FastAPI:
     """创建应用。路由按 component.puml 的业务模块挂载。"""
-    app = FastAPI(title="共享记账后端", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(  # pylint: disable=redefined-outer-name
+        title="共享记账后端", version="0.1.0", lifespan=lifespan
+    )
     app.include_router(auth.router)
     app.include_router(books.router)
     app.include_router(records.router)

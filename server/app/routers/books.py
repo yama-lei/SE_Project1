@@ -323,9 +323,9 @@ def change_role(
         notify(db, book_id, [target_id], f"你在本账本的角色已变更为 {role}")
         try:
             db.commit()
-        except IntegrityError:
+        except IntegrityError as exc:
             db.rollback()
-            raise HTTPException(status_code=409, detail="角色变更冲突，请刷新重试")
+            raise HTTPException(status_code=409, detail="角色变更冲突，请刷新重试") from exc
         return _remember(
             {
                 "ok": True,
@@ -360,6 +360,7 @@ def change_role(
         raise HTTPException(status_code=409, detail="所有权已被转移，请刷新")
     my_m.role = ROLE_ADMIN
     target_m.role = ROLE_OWNER
+    db.flush()  # Session 是 autoflush=False，不 flush 的话下面查到的还是改之前的数据
     owners = (
         db.execute(
             select(Membership).where(
@@ -378,9 +379,9 @@ def change_role(
     notify(db, book_id, [target_id], "你已成为本账本的所有者")
     try:
         db.commit()
-    except IntegrityError:
+    except IntegrityError as exc:
         db.rollback()
-        raise HTTPException(status_code=409, detail="转让冲突，请刷新重试")
+        raise HTTPException(status_code=409, detail="转让冲突，请刷新重试") from exc
     return _remember(
         {
             "ok": True,

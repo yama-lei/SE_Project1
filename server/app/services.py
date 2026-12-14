@@ -29,7 +29,8 @@ BEIJING = datetime.timezone(datetime.timedelta(hours=8))
 MAX_CENTS = 100_000_000  # 1000000.00 元，REQ-015
 COUNTED_STATUSES = ("posted", "settled")  # 正式金额口径，REQ-012
 VISIBLE_STATUSES = ("posted", "withdrawn", "voided", "settled")  # 草稿只对创建者可见
-_AMOUNT_RE = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
+# 整数部分最多 12 位（允许前导 0），否则 int() 可能超过 4300 位上限直接抛 ValueError
+_AMOUNT_RE = re.compile(r"[0-9]{1,12}(\.[0-9]{1,2})?")
 _MONTH_RE = re.compile(r"[0-9]{4}-(0[1-9]|1[0-2])")
 
 
@@ -45,7 +46,11 @@ def to_beijing(value: datetime.datetime) -> datetime.datetime:
     """带时区的时间转为北京时间 naive；无时区的视为已是北京时间。"""
     if value.tzinfo is None:
         return value
-    return value.astimezone(BEIJING).replace(tzinfo=None)
+    try:
+        return value.astimezone(BEIJING).replace(tzinfo=None)
+    except OverflowError:
+        # 0001-01-01 / 9999-12-31 附近的时间加上时区后会越出 datetime 范围
+        raise HTTPException(status_code=422, detail="时间超出可表示范围") from None
 
 
 def amount_to_cents(raw: str | None, *, allow_zero: bool = False) -> int:
@@ -75,8 +80,12 @@ def month_bounds(month: str) -> tuple[datetime.datetime, datetime.datetime]:
     if not _MONTH_RE.fullmatch(month or ""):
         raise HTTPException(status_code=422, detail="月份格式应为 YYYY-MM")
     year, mon = int(month[:4]), int(month[5:])
-    start = datetime.datetime(year, mon, 1)
-    end = datetime.datetime(year + (mon == 12), mon % 12 + 1, 1)
+    try:
+        start = datetime.datetime(year, mon, 1)
+        end = datetime.datetime(year + (mon == 12), mon % 12 + 1, 1)
+    except ValueError:
+        # 0000-xx 或 9999-12（下月初是 10000 年）
+        raise HTTPException(status_code=422, detail="月份超出可表示范围") from None
     return start, end
 
 

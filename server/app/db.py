@@ -11,7 +11,7 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False
 
 
 def init_db() -> None:
-    from app import models  # noqa: F401  # 确保模型已注册
+    from app import models  # noqa: F401  # pylint: disable=unused-import  # 确保模型已注册
     Base.metadata.create_all(bind=engine)
 
 def get_db() -> Generator[Session, None, None]:

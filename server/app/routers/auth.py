@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -23,7 +24,12 @@ def register(body: RegisterIn, db: Session = Depends(get_db)) -> TokenOut:
     pwd_hash, salt = hash_password(body.password)
     user = User(username=body.username, password_hash=pwd_hash, salt=salt)
     db.add(user)
-    db.flush()
+    try:
+        db.flush()
+    except IntegrityError:
+        # 并发注册同名用户，唯一约束兜底
+        db.rollback()
+        raise HTTPException(status_code=409, detail="用户名已存在") from None
     token = new_token()
     db.add(SessionModel(user_id=user.id, token=token))
     db.commit()

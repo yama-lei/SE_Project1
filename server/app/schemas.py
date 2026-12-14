@@ -5,10 +5,6 @@ import datetime
 from pydantic import BaseModel, Field
 
 
-def yuan_to_cents(value: float) -> int:
-    return int(round(value * 100))
-
-
 class RegisterIn(BaseModel):
     username: str = Field(min_length=1, max_length=64)
     password: str = Field(min_length=1, max_length=128)
@@ -33,7 +29,7 @@ class BookOut(BaseModel):
 
 
 class RecordIn(BaseModel):
-    amount: float = Field(gt=0, le=1000000.00)
+    amount: str  # 元，字符串，如 "12.34"；由 services.amount_to_cents 按 REQ-015 校验
     direction: str = Field(pattern="^(income|expense)$")
     occurred_at: datetime.datetime
     category: str = ""

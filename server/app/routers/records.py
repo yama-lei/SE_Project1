@@ -9,14 +9,14 @@ import datetime
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, update
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import get_book_role, get_current_user
-from app.models import AuditLog, ImportItem, Membership, Record, User
+from app.models import AuditLog, ImportItem, Record, User
 from app.perm import can_do, next_status
-from app.schemas import RecordIn, RecordOut, yuan_to_cents
+from app.schemas import RecordIn, RecordOut
 from app.services import (
     audit,
     amount_to_cents,
@@ -32,9 +32,6 @@ from app.services import (
 
 router = APIRouter(prefix="", tags=["records"])
 
-MAX_CENTS = 100000000  # 1000000.00 元，REQ-015
-
-
 def _get_record(db: Session, record_id: int) -> Record:
     rec = db.get(Record, record_id)
     if rec is None:
@@ -44,9 +41,8 @@ def _get_record(db: Session, record_id: int) -> Record:
 
 def _check_book_access(book_id: int, user: User, db: Session) -> str:
     role = get_book_role(book_id, user, db)
-    if not can_do("read", role):
+    if role is None or not can_do("read", role):
         raise HTTPException(status_code=403, detail="无权限")
-    assert role is not None
     return role
 
 
@@ -82,9 +78,7 @@ def create_record(
     带 X-Request-ID 时同一请求重试只产生一条记录，重试返回首次结果。
     """
     _check_book_access(book_id, user, db)
-    cents = yuan_to_cents(body.amount)
-    if cents <= 0 or cents > MAX_CENTS:
-        raise HTTPException(status_code=422, detail="金额非法")
+    cents = amount_to_cents(body.amount)
     rid = clean_rid(x_request_id)
     key = idem_key("create_record", user.id, rid) if rid else ""
     stored = read_idem(db, key)
@@ -95,7 +89,7 @@ def create_record(
         creator_id=user.id,
         amount_cents=cents,
         direction=body.direction,
-        occurred_at=body.occurred_at,
+        occurred_at=to_beijing(body.occurred_at),
         category=body.category,
         txn_no=body.txn_no,
         status="draft",
@@ -248,8 +242,16 @@ def _transition(
         # 创建者本人也不能作废自己的已入账，只能撤回；作废是管理员动作。
         raise HTTPException(status_code=403, detail="普通成员不能作废")
     ensure_not_settled(db, rec.book_id, rec.occurred_at)
-    rec.status = nxt
-    rec.version += 1
+    # 条件 UPDATE：版本号在数据库里比较，并发时只有一个请求能命中（REQ-018）
+    res = db.execute(
+        update(Record)
+        .where(Record.id == rec.id, Record.version == version)
+        .values(status=nxt, version=version + 1)
+    )
+    if res.rowcount != 1:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="该记录已被处理，请刷新")
+    db.refresh(rec)
     _audit(db, rec, user.id, action)
     if action == "void" and not is_creator:
         notify(db, rec.book_id, [rec.creator_id], f"{user.username} 作废了你的记录#{rec.id}")
@@ -301,5 +303,4 @@ def void_record(
     db: Session = Depends(get_db),
 ) -> RecordOut:
     """已入账作废 -> 已作废。仅管理员/所有者，可处理他人记录。"""
-    _ = db.execute(select(Membership).limit(1))  # 保持会话预热，占位
     return _transition(db, user, record_id, "void", version)

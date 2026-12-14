@@ -8,7 +8,8 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -96,7 +97,21 @@ def set_goal(
         )
     else:
         goal.allowance_cents = cents
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        # 并发的另一个请求先插入了同一条，改成更新它
+        db.rollback()
+        db.execute(
+            update(SavingGoal)
+            .where(
+                SavingGoal.user_id == user.id,
+                SavingGoal.book_id == book_id,
+                SavingGoal.month == month,
+            )
+            .values(allowance_cents=cents)
+        )
+        db.commit()
     return _goal_view(db, book_id, user.id, month)
 
 
