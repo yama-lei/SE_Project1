@@ -15,10 +15,13 @@ dev = [
     "pytest>=8.0",
     "pylint>=3.0",
     "httpx>=0.27",
+    "pytest-cov>=7.1.0",
+    "hypothesis>=6.177.1",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests"]  # fuzz/ 单独用 just server-fuzz 跑
 
 [tool.pylint.messages_control]
 disable = "C0116"
