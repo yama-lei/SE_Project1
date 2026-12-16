@@ -1,0 +1,13 @@
+{
+  "target": "budget",
+  "request": {
+    "method": "POST",
+    "url": "/books/1/budgets",
+    "json": {
+      "month": "0000-01",
+      "amount": ""
+    }
+  },
+  "exception": "ValueError('year must be in 1..9999, not 0')",
+  "where": "services.py:78"
+}
