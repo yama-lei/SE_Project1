@@ -1,0 +1,54 @@
+# 工作流名称，会显示在 GitHub 的 Actions 页面上
+name: Backend CI
+
+# 触发条件：推送到 main，或者有人向 main 提 PR；只改了前端/报告时不跑
+on:
+  push:
+    branches: [ main ]
+    paths: [ "server/**", ".github/workflows/ci.yml" ]
+  pull_request:
+    branches: [ main ]
+    paths: [ "server/**", ".github/workflows/ci.yml" ]
+  workflow_dispatch: # 允许在 Actions 页面手动点一次
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # 后端代码都在 server/ 下，下面每一步默认都在这个目录执行
+    defaults:
+      run:
+        working-directory: server
+
+    steps:
+      # 1. 拉代码
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. 装 uv（项目用 uv 管理依赖），并按 uv.lock 做缓存
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: server/uv.lock
+
+      # 3. 装 Python 3.14 和全部依赖（含 dev 组：pytest、pylint、hypothesis 等）
+      - name: Install dependencies
+        run: |
+          uv python install 3.14
+          uv sync --group dev --locked
+
+      # 4. 单元测试 + 接口测试 + 集成测试，同时统计覆盖率
+      - name: Run tests with pytest
+        run: uv run pytest -q --cov=app --cov-branch --cov-report=term
+
+      # 5. 静态检查：pylint 只看错误和警告，有就失败
+      - name: Lint with pylint
+        run: uv run pylint app --disable=C,R
+
+      # 6. 用很小的样例数跑一遍模糊测试，保证 fuzz 脚本本身没坏、已知崩溃不复发
+      - name: Smoke fuzz
+        env:
+          FUZZ_EXAMPLES: "200"
+        run: |
+          uv run pytest -q fuzz
+          uv run python fuzz/repro.py
