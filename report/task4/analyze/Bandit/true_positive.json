@@ -1,0 +1,29 @@
+{
+    "1": {
+        "CWE": "CWE-798",
+        "name": "hardcoded_password_string (B105)",
+        "File": "server/app/deps.py",
+        "Line": "9",
+        "At": "DEBUG_TOKEN = \"nju-ledger-debug-2026\"",
+        "来源": "植入缺陷",
+        "说明": "植入的 P4：拿这个固定 token 能直接以 1 号用户登录。"
+    },
+    "2": {
+        "CWE": "CWE-703",
+        "name": "try_except_pass (B110)",
+        "File": "server/app/services.py",
+        "Line": "249",
+        "At": "except Exception:\n            pass",
+        "来源": "植入缺陷",
+        "说明": "植入的 P5，和 Pylint 报的是同一处。"
+    },
+    "3": {
+        "CWE": "CWE-377",
+        "name": "hardcoded_tmp_directory (B108)",
+        "File": "server/app/routers/imports.py",
+        "Line": "94",
+        "At": "open(f\"/tmp/import_{img.name}\", \"wb\")",
+        "来源": "植入缺陷",
+        "说明": "植入的 P3。Bandit 报的理由是写 /tmp 不安全，没说资源泄漏；不过 img.name 来自用户，可以带 ../ 做路径穿越，问题确实存在，算真报。"
+    }
+}

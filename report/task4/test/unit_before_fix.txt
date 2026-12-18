@@ -1,0 +1,116 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- /mnt/data/linux/repos/SE_Project1/server/.venv/bin/python3
+hypothesis profile 'default'
+rootdir: /mnt/data/linux/repos/SE_Project1/server
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.7, hypothesis-6.177.1, cov-7.1.0
+collecting ... collected 47 items
+
+tests/test_unit_money_time.py::test_amount_valid[1-100] PASSED           [  2%]
+tests/test_unit_money_time.py::test_amount_valid[0.01-1] PASSED          [  4%]
+tests/test_unit_money_time.py::test_amount_valid[12.3-1230] PASSED       [  6%]
+tests/test_unit_money_time.py::test_amount_valid[12.34-1234] PASSED      [  8%]
+tests/test_unit_money_time.py::test_amount_valid[  56.65  -5665] PASSED  [ 10%]
+tests/test_unit_money_time.py::test_amount_valid[1000000-100000000] PASSED [ 12%]
+tests/test_unit_money_time.py::test_amount_valid[1000000.00-100000000] PASSED [ 14%]
+tests/test_unit_money_time.py::test_amount_valid[007.50-750] PASSED      [ 17%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[1.005] PASSED  [ 19%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[1000000.01] PASSED [ 21%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[0] PASSED      [ 23%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[0.00] PASSED   [ 25%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[-1] PASSED     [ 27%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[1e3] PASSED    [ 29%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[\uff11\uff12] PASSED [ 31%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[12.] PASSED    [ 34%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[.5] PASSED     [ 36%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[] PASSED       [ 38%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[   ] PASSED    [ 40%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[12,34] PASSED  [ 42%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[raw12] FAILED  [ 44%]
+tests/test_unit_money_time.py::test_amount_none_is_422 PASSED            [ 46%]
+tests/test_unit_money_time.py::test_amount_zero_allowed_when_asked PASSED [ 48%]
+tests/test_unit_money_time.py::test_cents_text[0-0.00] PASSED            [ 51%]
+tests/test_unit_money_time.py::test_cents_text[5-0.05] PASSED            [ 53%]
+tests/test_unit_money_time.py::test_cents_text[100-1.00] PASSED          [ 55%]
+tests/test_unit_money_time.py::test_cents_text[5665-56.65] PASSED        [ 57%]
+tests/test_unit_money_time.py::test_cents_text[-5--0.05] PASSED          [ 59%]
+tests/test_unit_money_time.py::test_cents_text[-1234--12.34] PASSED      [ 61%]
+tests/test_unit_money_time.py::test_cents_text_round_trip PASSED         [ 63%]
+tests/test_unit_money_time.py::test_month_bounds_normal PASSED           [ 65%]
+tests/test_unit_money_time.py::test_month_bounds_december_crosses_year PASSED [ 68%]
+tests/test_unit_money_time.py::test_month_bounds_january PASSED          [ 70%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026-13] PASSED [ 72%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026-00] PASSED [ 74%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026-1] PASSED  [ 76%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[26-10] PASSED   [ 78%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026/10] PASSED [ 80%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[] PASSED        [ 82%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[None] PASSED    [ 85%]
+tests/test_unit_money_time.py::test_to_beijing_naive_unchanged PASSED    [ 87%]
+tests/test_unit_money_time.py::test_to_beijing_from_utc_crosses_day PASSED [ 89%]
+tests/test_unit_money_time.py::test_to_beijing_result_is_naive PASSED    [ 91%]
+tests/test_unit_money_time.py::test_clean_rid[None-] PASSED              [ 93%]
+tests/test_unit_money_time.py::test_clean_rid[-] PASSED                  [ 95%]
+tests/test_unit_money_time.py::test_clean_rid[  abc  -abc] PASSED        [ 97%]
+tests/test_unit_money_time.py::test_clean_rid[raw3-out3] PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_amount_invalid_is_422[raw12] _______________________
+
+raw = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+
+    @pytest.mark.parametrize(
+        "raw",
+        [
+            "1.005",  # 三位小数
+            "1000000.01",  # 上边界 + 1 分
+            "0",  # 0 元默认不允许
+            "0.00",
+            "-1",  # 负数
+            "1e3",  # 科学计数法
+            "１２",  # 全角数字
+            "12.",  # 小数点后没数字
+            ".5",  # 小数点前没数字
+            "",  # 空串
+            "   ",  # 只有空格
+            "12,34",  # 逗号小数点
+            "9" * 5000,  # 超长数字串，int() 会超过 4300 位上限
+        ],
+    )
+    def test_amount_invalid_is_422(raw):
+        with pytest.raises(HTTPException) as exc:
+>           amount_to_cents(raw)
+
+tests/test_unit_money_time.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+allow_zero = False
+
+    def amount_to_cents(raw: str | None, *, allow_zero: bool = False) -> int:
+        """REQ-015：人民币、最多两位小数、单笔不超过 1000000.00。非法一律 422。"""
+        text = raw.strip() if isinstance(raw, str) else ""
+        if not _AMOUNT_RE.fullmatch(text):
+            raise HTTPException(status_code=422, detail="金额格式不正确，应为最多两位小数的数字")
+>       cents = int(text.split(".")[0]) * 100
+                ^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+app/services.py:56: ValueError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /mnt/data/linux/repos/SE_Project1/server/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.3-final-0 ________________
+
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+app/services.py     121     59     36      0    47%   41, 92-95, 100-104, 109-112, 116-121, 129, 145, 159-161, 175-184, 189-202, 212-222, 232-233, 238-241, 246-264
+-------------------------------------------------------------
+TOTAL               121     59     36      0    47%
+=========================== short test summary info ============================
+FAILED tests/test_unit_money_time.py::test_amount_invalid_is_422[raw12] - Val...
+=================== 1 failed, 46 passed, 1 warning in 0.30s ====================

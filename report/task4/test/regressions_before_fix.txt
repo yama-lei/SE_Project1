@@ -1,0 +1,6 @@
+FAILED tests/test_regressions.py::test_amount_with_three_decimals_is_rejected
+FAILED tests/test_regressions.py::test_occurred_at_with_timezone_is_converted
+FAILED tests/test_regressions.py::test_huge_amount_and_extreme_time_return_422_not_500
+FAILED tests/test_regressions.py::test_transition_checks_version_in_database
+FAILED tests/test_unit_money_time.py::test_amount_invalid_is_422[raw12] - Val...
+5 failed, 47 passed, 1 warning in 7.21s

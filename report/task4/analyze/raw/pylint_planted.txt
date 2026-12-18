@@ -1,0 +1,106 @@
+************* Module app.security
+app/security.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+************* Module app.jobs
+app/jobs.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+************* Module app.db
+app/db.py:22:0: C0304: Final newline missing (missing-final-newline)
+app/db.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app/db.py:6:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/db.py:10:0: C0103: Constant name "SessionLocal" doesn't conform to UPPER_CASE naming style (invalid-name)
+app/db.py:14:4: C0415: Import outside toplevel (app.models) (import-outside-toplevel)
+app/db.py:14:4: W0611: Unused models imported from app (unused-import)
+************* Module app.main
+app/main.py:30:4: W0621: Redefining name 'app' from outer scope (line 48) (redefined-outer-name)
+************* Module app.schemas
+app/schemas.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app/schemas.py:12:0: C0115: Missing class docstring (missing-class-docstring)
+app/schemas.py:17:0: C0115: Missing class docstring (missing-class-docstring)
+app/schemas.py:22:0: C0115: Missing class docstring (missing-class-docstring)
+app/schemas.py:26:0: C0115: Missing class docstring (missing-class-docstring)
+app/schemas.py:30:0: C0115: Missing class docstring (missing-class-docstring)
+app/schemas.py:35:0: C0115: Missing class docstring (missing-class-docstring)
+app/schemas.py:43:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module app.models
+app/models.py:31:0: C0115: Missing class docstring (missing-class-docstring)
+app/models.py:31:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:42:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:55:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:68:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:84:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:99:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:126:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:141:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:158:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:177:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:192:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:210:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:223:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+app/models.py:236:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+************* Module app.deps
+app/deps.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+************* Module app.services
+app/services.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app/services.py:135:0: R0913: Too many arguments (7/5) (too-many-arguments)
+app/services.py:135:0: R0917: Too many positional arguments (7/5) (too-many-positional-arguments)
+app/services.py:249:15: W0718: Catching too general exception Exception (broad-exception-caught)
+************* Module app.perm
+app/perm.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+************* Module app.routers.records
+app/routers/records.py:123:0: R0912: Too many branches (15/12) (too-many-branches)
+************* Module app.routers.settlements
+app/routers/settlements.py:43:0: C0115: Missing class docstring (missing-class-docstring)
+app/routers/settlements.py:48:0: C0115: Missing class docstring (missing-class-docstring)
+app/routers/settlements.py:153:0: R0914: Too many local variables (21/15) (too-many-locals)
+************* Module app.routers.notifications
+app/routers/notifications.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+************* Module app.routers.imports
+app/routers/imports.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app/routers/imports.py:59:0: C0115: Missing class docstring (missing-class-docstring)
+app/routers/imports.py:65:0: C0115: Missing class docstring (missing-class-docstring)
+app/routers/imports.py:69:0: C0115: Missing class docstring (missing-class-docstring)
+app/routers/imports.py:94:15: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+app/routers/imports.py:100:0: R0913: Too many arguments (7/5) (too-many-arguments)
+app/routers/imports.py:100:0: R0917: Too many positional arguments (7/5) (too-many-positional-arguments)
+app/routers/imports.py:173:0: R0914: Too many local variables (17/15) (too-many-locals)
+************* Module app.routers.query
+app/routers/query.py:41:0: R0913: Too many arguments (12/5) (too-many-arguments)
+app/routers/query.py:41:0: R0917: Too many positional arguments (12/5) (too-many-positional-arguments)
+app/routers/query.py:41:0: R0914: Too many local variables (20/15) (too-many-locals)
+app/routers/query.py:123:0: R0914: Too many local variables (25/15) (too-many-locals)
+************* Module app.routers.books
+app/routers/books.py:222:0: C0303: Trailing whitespace (trailing-whitespace)
+app/routers/books.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app/routers/books.py:250:0: R0913: Too many arguments (6/5) (too-many-arguments)
+app/routers/books.py:250:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
+app/routers/books.py:328:12: W0707: Consider explicitly re-raising using 'except IntegrityError as exc' and 'raise HTTPException(status_code=409, detail='角色变更冲突，请刷新重试') from exc' (raise-missing-from)
+app/routers/books.py:383:8: W0707: Consider explicitly re-raising using 'except IntegrityError as exc' and 'raise HTTPException(status_code=409, detail='转让冲突，请刷新重试') from exc' (raise-missing-from)
+app/routers/books.py:250:0: R0912: Too many branches (17/12) (too-many-branches)
+app/routers/books.py:250:0: R0915: Too many statements (62/50) (too-many-statements)
+************* Module app.routers.audits
+app/routers/audits.py:22:0: R0913: Too many arguments (9/5) (too-many-arguments)
+app/routers/audits.py:22:0: R0917: Too many positional arguments (9/5) (too-many-positional-arguments)
+************* Module app.routers.goals
+app/routers/goals.py:28:0: C0115: Missing class docstring (missing-class-docstring)
+app/routers/goals.py:32:0: C0115: Missing class docstring (missing-class-docstring)
+app/routers/goals.py:1:0: R0801: Similar lines in 2 files
+==app.deps:[37:43]
+==app.routers.books:[351:357]
+        select(Membership).where(
+            Membership.book_id == book_id,
+            Membership.user_id == user.id,
+            Membership.active.is_(True),
+        )
+    ).scalar_one_or_none() (duplicate-code)
+app/routers/goals.py:1:0: R0801: Similar lines in 2 files
+==app.routers.books:[22:27]
+==app.services:[144:149]
+    db.add(
+        AuditLog(
+            book_id=book_id,
+            actor_id=actor_id,
+            action=action, (duplicate-code)
+app/routers/goals.py:1:0: R0401: Cyclic import (app.db -> app.models) (cyclic-import)
+
+------------------------------------------------------------------
+Your code has been rated at 9.41/10 (previous run: 9.42/10, -0.01)
+

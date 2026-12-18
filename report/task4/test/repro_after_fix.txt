@@ -1,0 +1,4 @@
+amount_to_cents-ValueError-9f0a9b.json: ok
+budget-ValueError-341fb2.json: HTTP 422
+create_record_time-AssertionError-ed7bd7.json: HTTP 200，存为 2000-01-01T08:00:00（正确）
+query-OverflowError-7c9aa6.json: HTTP 422

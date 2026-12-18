@@ -4,13 +4,14 @@ set shell := ["bash", "-cu"]
 default:
     @just --list
 
-# 打包作业：just pack task1|task2|all
+# 打包作业：just pack task1|task2|task4|all
 pack target="all":
     case "{{target}}" in \
       task1) bash scripts/package-task1.sh ;; \
       task2) bash scripts/package-task2.sh ;; \
-      all) bash scripts/package-task1.sh && bash scripts/package-task2.sh ;; \
-      *) echo "未知目标：{{target}}，可用：task1 task2 all" >&2; exit 1 ;; \
+      task4) bash scripts/package-task4.sh ;; \
+      all) bash scripts/package-task1.sh && bash scripts/package-task2.sh && bash scripts/package-task4.sh ;; \
+      *) echo "未知目标：{{target}}，可用：task1 task2 task4 all" >&2; exit 1 ;; \
     esac
 
 
@@ -39,3 +40,23 @@ server-lint:
 # 月末储钱目标提醒，可带日期：just server-month-end --date 2026-10-31
 server-month-end *args:
   cd server && uv run python -m app.jobs month-end {{args}}
+
+# 后端：测试 + 分支覆盖率
+server-cov:
+  cd server && uv run pytest -q --cov=app --cov-branch --cov-report=term-missing
+
+# 后端：安全静态检查（Bandit）
+server-bandit:
+  cd server && uvx bandit -r app
+
+# 后端：模糊测试，样例数可调：just server-fuzz 5000
+server-fuzz n="2000":
+  cd server && FUZZ_EXAMPLES={{n}} uv run pytest -q fuzz
+
+# 后端：复现 fuzz/crashes/ 里保存的崩溃样例
+server-repro:
+  cd server && uv run python fuzz/repro.py
+
+# 实验四：编译报告
+report4:
+  typst compile --root . report/task4/main.typ report/task4/main.pdf

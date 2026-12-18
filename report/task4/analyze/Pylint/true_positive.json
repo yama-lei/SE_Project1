@@ -1,0 +1,29 @@
+{
+    "1": {
+        "CWE": "CWE-396",
+        "name": "broad-exception-caught (W0718)",
+        "File": "server/app/services.py",
+        "Line": "249",
+        "At": "except Exception:",
+        "来源": "植入缺陷",
+        "说明": "植入的 P5：commit 失败被吞掉，接口仍返回成功，数据其实没写进去。"
+    },
+    "2": {
+        "CWE": "CWE-772",
+        "name": "consider-using-with (R1732)",
+        "File": "server/app/routers/imports.py",
+        "Line": "94",
+        "At": "dump = open(f\"/tmp/import_{img.name}\", \"wb\")",
+        "来源": "植入缺陷",
+        "说明": "植入的 P3：文件句柄从不关闭，上传多了会耗尽文件描述符。"
+    },
+    "3": {
+        "CWE": "CWE-755",
+        "name": "raise-missing-from (W0707)",
+        "File": "server/app/routers/books.py",
+        "Line": "328",
+        "At": "raise HTTPException(status_code=409, detail=\"角色变更冲突，请刷新重试\")",
+        "来源": "原始代码",
+        "说明": "确实丢了异常链，排查 IntegrityError 时看不到原因。严重性低，属于真实但轻微的问题。"
+    }
+}

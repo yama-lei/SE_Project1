@@ -1,0 +1,52 @@
+{
+    "1": {
+        "CWE": "CWE-613",
+        "name": "会话 token 永不过期（第 14 条）",
+        "File": "server/app/deps.py",
+        "Line": "22",
+        "At": "sess = db.execute(select(SessionModel).where(SessionModel.token == token))",
+        "来源": "原始代码",
+        "模型把握": "低",
+        "说明": "需求文档没有规定会话有效期，这是设计取舍，不算缺陷。"
+    },
+    "2": {
+        "CWE": "CWE-400",
+        "name": "登录密码无长度上限（第 15 条）",
+        "File": "server/app/schemas.py",
+        "Line": "19",
+        "At": "password: str",
+        "来源": "原始代码",
+        "模型把握": "低",
+        "说明": "HMAC 对超长 key 只先哈希一次，21 万轮迭代的开销和密码长度基本无关，放大效果可以忽略。"
+    },
+    "3": {
+        "CWE": "CWE-20",
+        "name": "participant_ids 为空列表时当成全体成员（第 16 条）",
+        "File": "server/app/routers/settlements.py",
+        "Line": "182",
+        "At": "participants = sorted(set(body.participant_ids)) if body.participant_ids else members",
+        "来源": "原始代码",
+        "模型把握": "低",
+        "说明": "需求 REQ-014 写明“参与成员默认为全部成员”，是按需求实现的。"
+    },
+    "4": {
+        "CWE": "CWE-754",
+        "name": "修改发生月份后只检查新月份预算（第 17 条）",
+        "File": "server/app/routers/records.py",
+        "Line": "189",
+        "At": "check_budget_alerts(db, rec.book_id, rec.occurred_at.strftime(\"%Y-%m\"))",
+        "来源": "原始代码",
+        "模型把握": "低",
+        "说明": "预算提醒本来就是“首次达到才提醒一次”，旧月份用量下降不需要撤回提醒。"
+    },
+    "5": {
+        "CWE": "CWE-755",
+        "name": "识别服务抛其他异常时整批 500（第 18 条）",
+        "File": "server/app/routers/imports.py",
+        "Line": "190",
+        "At": "except RecognitionError as exc:",
+        "来源": "原始代码",
+        "模型把握": "低",
+        "说明": "注入点的约定就是只抛 RecognitionError，而且 OCR 目前没接入，这条路径走不到。"
+    }
+}

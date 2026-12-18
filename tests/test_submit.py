@@ -21,7 +21,8 @@ class SubmitTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(prefix="submit test ")
         self.addCleanup(self.tmp.cleanup)
         self.repo = Path(self.tmp.name)
-        shutil.copy2(ROOT / "submit.sh", self.repo)
+        (self.repo / "scripts").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / "scripts/package-task1.sh", self.repo / "scripts/package-task1.sh")
         shutil.copytree(ROOT / "report", self.repo / "report", ignore=shutil.ignore_patterns("*.pdf"))
         self.report_env = {
             "STUID": "20260001",
@@ -58,7 +59,7 @@ class SubmitTest(unittest.TestCase):
     def submit(self, **env):
         # 从仓库以外运行，也验证脚本定位与含空格路径。
         result = subprocess.run(
-            ["bash", str(self.repo / "submit.sh")], cwd="/tmp",
+            ["bash", str(self.repo / "scripts/package-task1.sh")], cwd="/tmp",
             env={**os.environ, "REPO_URL": "", **env},
             capture_output=True, text=True,
         )

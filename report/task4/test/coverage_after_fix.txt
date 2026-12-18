@@ -1,0 +1,4 @@
+app/routers/records.py           151     17     60     13    85%
+app/services.py                  127      7     36      1    94%
+TOTAL                           1228    110    284     52    89%
+103 passed, 1 warning in 17.90s

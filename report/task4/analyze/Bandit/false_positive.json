@@ -1,0 +1,11 @@
+{
+    "1": {
+        "CWE": "CWE-703",
+        "name": "assert_used (B101)",
+        "File": "server/app/routers/records.py",
+        "Line": "49",
+        "At": "assert role is not None",
+        "来源": "原始代码",
+        "说明": "前一行 can_do('read', None) 一定返回 False 并抛 403，assert 只是给类型检查看的，-O 去掉它行为也不变。"
+    }
+}

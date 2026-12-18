@@ -1,0 +1,4 @@
+amount_to_cents-ValueError-9f0a9b.json: 崩溃：ValueError('Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit')
+budget-ValueError-341fb2.json: 崩溃：ValueError('year must be in 1..9999, not 0')
+create_record_time-AssertionError-ed7bd7.json: 崩溃：AssertionError('存成 2000-01-01T00:00:00，应为 2000-01-01T08:00:00')
+query-OverflowError-7c9aa6.json: 崩溃：OverflowError('date value out of range')

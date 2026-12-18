@@ -1,0 +1,122 @@
+{
+    "1": {
+        "CWE": "CWE-681",
+        "name": "新增记录金额用 float 并四舍五入（模型第 6 条）",
+        "File": "server/app/schemas.py",
+        "Line": "36",
+        "At": "amount: float = Field(gt=0, le=1000000.00)",
+        "来源": "原始代码",
+        "模型把握": "高",
+        "说明": "实测 1.005 被存成 100 分，按 REQ-015 应 422。"
+    },
+    "2": {
+        "CWE": "CWE-682",
+        "name": "新增记录 occurred_at 未换算为北京时间（第 7 条）",
+        "File": "server/app/routers/records.py",
+        "Line": "98",
+        "At": "occurred_at=body.occurred_at,",
+        "来源": "原始代码",
+        "模型把握": "高",
+        "说明": "实测 23:30+00:00 原样存成 23:30，应为次日 07:30。"
+    },
+    "3": {
+        "CWE": "CWE-367",
+        "name": "状态转换先查后写，乐观锁失效（第 10 条）",
+        "File": "server/app/routers/records.py",
+        "Line": "251",
+        "At": "rec.status = nxt",
+        "来源": "原始代码",
+        "模型把握": "高",
+        "说明": "UPDATE 只按 id，不带 version 条件。"
+    },
+    "4": {
+        "CWE": "CWE-670",
+        "name": "转让后 owner 数量校验读不到未 flush 的修改（第 11 条）",
+        "File": "server/app/routers/books.py",
+        "Line": "374",
+        "At": "if len(owners) != 1:",
+        "来源": "原始代码",
+        "模型把握": "中",
+        "说明": "autoflush=False，查询读的是旧数据，检查恒为真。"
+    },
+    "5": {
+        "CWE": "CWE-362",
+        "name": "设置储钱目标先查后插，并发撞唯一约束 500（第 12 条）",
+        "File": "server/app/routers/goals.py",
+        "Line": "86",
+        "At": "goal = db.execute(select(SavingGoal)...).scalar_one_or_none()",
+        "来源": "原始代码",
+        "模型把握": "中",
+        "说明": "确实没有捕获 IntegrityError，set_budget 那边处理了，这里漏了。"
+    },
+    "6": {
+        "CWE": "CWE-362",
+        "name": "注册先查后插，并发同名 500（第 13 条）",
+        "File": "server/app/routers/auth.py",
+        "Line": "16",
+        "At": "exists = db.execute(select(User).where(User.username == body.username))",
+        "来源": "原始代码",
+        "模型把握": "低",
+        "说明": "username 有唯一约束，并发时第二个请求 IntegrityError 未处理。概率很低但确实存在。"
+    },
+    "7": {
+        "CWE": "CWE-798",
+        "name": "硬编码调试 token（第 1 条）",
+        "File": "server/app/deps.py",
+        "Line": "9",
+        "At": "DEBUG_TOKEN = \"nju-ledger-debug-2026\"",
+        "来源": "植入缺陷",
+        "模型把握": "高",
+        "说明": "植入 P4。"
+    },
+    "8": {
+        "CWE": "CWE-476",
+        "name": "get_book_role 对 None 取 .role（第 2 条）",
+        "File": "server/app/deps.py",
+        "Line": "44",
+        "At": "return m.role",
+        "来源": "植入缺陷",
+        "模型把握": "高",
+        "说明": "植入 P1。"
+    },
+    "9": {
+        "CWE": "CWE-89",
+        "name": "category 拼接 SQL（第 3 条）",
+        "File": "server/app/routers/query.py",
+        "Line": "76",
+        "At": "conds.append(text(f\"records.category = '{category}'\"))",
+        "来源": "植入缺陷",
+        "模型把握": "高",
+        "说明": "植入 P2。"
+    },
+    "10": {
+        "CWE": "CWE-22/CWE-775",
+        "name": "路径穿越 + 文件句柄泄漏（第 4、5 条）",
+        "File": "server/app/routers/imports.py",
+        "Line": "94",
+        "At": "dump = open(f\"/tmp/import_{img.name}\", \"wb\")",
+        "来源": "植入缺陷",
+        "模型把握": "高",
+        "说明": "植入 P3。模型拆成了两条，而且比我植入时想到的多一层：img.name 可以带 ../ 写任意文件。"
+    },
+    "11": {
+        "CWE": "CWE-248",
+        "name": "12 月 mon+1=13 抛 ValueError（第 8 条）",
+        "File": "server/app/services.py",
+        "Line": "79",
+        "At": "end = datetime.datetime(year, mon + 1, 1)",
+        "来源": "植入缺陷",
+        "模型把握": "高",
+        "说明": "植入 P6。"
+    },
+    "12": {
+        "CWE": "CWE-390",
+        "name": "无幂等键时吞掉 commit 异常（第 9 条）",
+        "File": "server/app/services.py",
+        "Line": "249",
+        "At": "except Exception:\n            pass",
+        "来源": "植入缺陷",
+        "模型把握": "高",
+        "说明": "植入 P5。"
+    }
+}

@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- /mnt/data/linux/repos/SE_Project1/server/.venv/bin/python3
+hypothesis profile 'default'
+rootdir: /mnt/data/linux/repos/SE_Project1/server
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.7, hypothesis-6.177.1, cov-7.1.0
+collecting ... collected 51 items
+
+tests/test_unit_money_time.py::test_amount_valid[1-100] PASSED           [  1%]
+tests/test_unit_money_time.py::test_amount_valid[0.01-1] PASSED          [  3%]
+tests/test_unit_money_time.py::test_amount_valid[12.3-1230] PASSED       [  5%]
+tests/test_unit_money_time.py::test_amount_valid[12.34-1234] PASSED      [  7%]
+tests/test_unit_money_time.py::test_amount_valid[  56.65  -5665] PASSED  [  9%]
+tests/test_unit_money_time.py::test_amount_valid[1000000-100000000] PASSED [ 11%]
+tests/test_unit_money_time.py::test_amount_valid[1000000.00-100000000] PASSED [ 13%]
+tests/test_unit_money_time.py::test_amount_valid[007.50-750] PASSED      [ 15%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[1.005] PASSED  [ 17%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[1000000.01] PASSED [ 19%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[0] PASSED      [ 21%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[0.00] PASSED   [ 23%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[-1] PASSED     [ 25%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[1e3] PASSED    [ 27%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[\uff11\uff12] PASSED [ 29%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[12.] PASSED    [ 31%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[.5] PASSED     [ 33%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[] PASSED       [ 35%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[   ] PASSED    [ 37%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[12,34] PASSED  [ 39%]
+tests/test_unit_money_time.py::test_amount_invalid_is_422[raw12] PASSED  [ 41%]
+tests/test_unit_money_time.py::test_amount_none_is_422 PASSED            [ 43%]
+tests/test_unit_money_time.py::test_amount_zero_allowed_when_asked PASSED [ 45%]
+tests/test_unit_money_time.py::test_cents_text[0-0.00] PASSED            [ 47%]
+tests/test_unit_money_time.py::test_cents_text[5-0.05] PASSED            [ 49%]
+tests/test_unit_money_time.py::test_cents_text[100-1.00] PASSED          [ 50%]
+tests/test_unit_money_time.py::test_cents_text[5665-56.65] PASSED        [ 52%]
+tests/test_unit_money_time.py::test_cents_text[-5--0.05] PASSED          [ 54%]
+tests/test_unit_money_time.py::test_cents_text[-1234--12.34] PASSED      [ 56%]
+tests/test_unit_money_time.py::test_cents_text_round_trip PASSED         [ 58%]
+tests/test_unit_money_time.py::test_month_bounds_normal PASSED           [ 60%]
+tests/test_unit_money_time.py::test_month_bounds_december_crosses_year PASSED [ 62%]
+tests/test_unit_money_time.py::test_month_bounds_january PASSED          [ 64%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026-13] PASSED [ 66%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026-00] PASSED [ 68%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026-1] PASSED  [ 70%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[26-10] PASSED   [ 72%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[2026/10] PASSED [ 74%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[] PASSED        [ 76%]
+tests/test_unit_money_time.py::test_month_bounds_invalid[None] PASSED    [ 78%]
+tests/test_unit_money_time.py::test_to_beijing_naive_unchanged PASSED    [ 80%]
+tests/test_unit_money_time.py::test_to_beijing_from_utc_crosses_day PASSED [ 82%]
+tests/test_unit_money_time.py::test_to_beijing_result_is_naive PASSED    [ 84%]
+tests/test_unit_money_time.py::test_clean_rid[None-] PASSED              [ 86%]
+tests/test_unit_money_time.py::test_clean_rid[-] PASSED                  [ 88%]
+tests/test_unit_money_time.py::test_clean_rid[  abc  -abc] PASSED        [ 90%]
+tests/test_unit_money_time.py::test_clean_rid[raw3-out3] PASSED          [ 92%]
+tests/test_unit_money_time.py::test_to_beijing_overflow_is_422 PASSED    [ 94%]
+tests/test_unit_money_time.py::test_month_bounds_out_of_datetime_range[0000-01] PASSED [ 96%]
+tests/test_unit_money_time.py::test_month_bounds_out_of_datetime_range[9999-12] PASSED [ 98%]
+tests/test_unit_money_time.py::test_now_beijing_is_naive_and_close_to_utc_plus_8 PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /mnt/data/linux/repos/SE_Project1/server/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.3-final-0 ________________
+
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+app/services.py     127     58     36      0    50%   101-104, 109-113, 118-121, 125-130, 138, 154, 168-170, 184-193, 198-211, 221-231, 241-242, 247-250, 255-273
+-------------------------------------------------------------
+TOTAL               127     58     36      0    50%
+======================== 51 passed, 1 warning in 0.25s =========================
